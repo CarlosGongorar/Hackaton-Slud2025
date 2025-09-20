@@ -1,0 +1,429 @@
+---
+import DashboardLayout from "../../layouts/DashboardLayout.astro"
+import Asist from "../../components/Asist.astro"
+---
+<DashboardLayout>
+    <style>
+        .summary-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+        }
+
+        .summary-title {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .summary-data {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .summary-item {
+            text-align: center;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            background-color: var(--light);
+        }
+
+        .summary-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .summary-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(76, 201, 240, 0.3);
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 1rem;
+            align-items: end;
+            margin-bottom: 1rem;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .expense-item {
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            background-color: var(--light);
+            border-left: 4px solid #dc3545;
+        }
+
+        .expense-amount {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #dc3545;
+        }
+
+        .expense-description {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .expense-date {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .history-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+        }
+    </style>
+    <Asist />
+    <section class="summary-card">
+            <h2 class="summary-title">Resumen Financiero</h2>
+            <div class="summary-data">
+                <div class="summary-item">
+                    <div class="summary-value" id="total-income">$0.00</div>
+                    <div class="summary-label">Ingresos totales</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value" id="total-expenses">$0.00</div>
+                    <div class="summary-label">Gastos totales</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value" id="available">$0.00</div>
+                    <div class="summary-label">Disponible</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-value" id="savings-goal">$0.00</div>
+                    <div class="summary-label">Meta de ahorro</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="summary-title">Ingresos</h2>
+            <div class="summary-card">
+                <div id="incomes-list"></div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="summary-title">Gastos Fijos</h2>
+            <div class="summary-card">
+                <div id="fixed-expenses-list"></div>
+            </div>
+        </section>
+        
+        <section>
+            <h2 class="summary-title">Gastos Variables</h2>
+            <div class="summary-card">
+                <div id="variable-expenses-list"></div>
+            </div>
+        </section>
+        <section class="summary-card">
+            <h2 class="summary-title">Añadir Compra</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="expense-description">Descripción de la compra</label>
+                    <input type="text" id="expense-description" placeholder="Ej: Almuerzo, Gasolina, Supermercado">
+                </div>
+                <div class="form-group">
+                    <label for="expense-amount">Monto</label>
+                    <input type="number" id="expense-amount" placeholder="0.00">
+                </div>
+                <button class="btn" id="add-expense-btn">Agregar Compra</button>
+            </div>
+        </section>
+
+        <section class="summary-card">
+            <h2 class="summary-title">Historial de Compras</h2>
+            <div class="history-header">
+                <span></span>
+                <button class="btn btn-danger" id="clear-history-btn">Limpiar Historial</button>
+            </div>
+            <div id="expense-history"></div>
+        </section>
+
+        <script is:inline>
+            let financialData = {};
+            let additionalExpenses = [];
+
+            function loadData() {
+                const savedData = localStorage.getItem('financialData');
+                const savedExpenses = localStorage.getItem('additionalExpenses');
+                
+                if (savedData) {
+                    financialData = JSON.parse(savedData);
+                }
+                
+                if (savedExpenses) {
+                    additionalExpenses = JSON.parse(savedExpenses);
+                }
+            }
+
+            function calculateAndDisplay() {
+                if (Object.keys(financialData).length === 0) {
+                    document.getElementById('total-income').textContent = 'No hay datos';
+                    document.getElementById('total-expenses').textContent = 'No hay datos';
+                    document.getElementById('available').textContent = 'No hay datos';
+                    document.getElementById('savings-goal').textContent = 'No hay datos';
+                    return;
+                }
+
+                // Calcular totales
+                let totalIncome = 0;
+                financialData.incomes.forEach(income => {
+                    let monthlyAmount = income.amount;
+                    if (income.frequency === 'quincenal') {
+                        monthlyAmount = income.amount * 2;
+                    } else if (income.frequency === 'semanal') {
+                        monthlyAmount = income.amount * 4;
+                    }
+                    totalIncome += monthlyAmount;
+                });
+                
+                const totalFixedExpenses = Object.values(financialData.fixedExpenses).reduce((sum, expense) => sum + expense, 0);
+                const totalVariableExpenses = Object.values(financialData.variableExpenses).reduce((sum, expense) => sum + expense, 0);
+                const totalAdditionalExpenses = additionalExpenses.reduce((sum, expense) => sum + expense.amount, 0);
+                const totalExpenses = totalFixedExpenses + totalVariableExpenses + totalAdditionalExpenses;
+                const available = totalIncome - totalExpenses;
+                
+                // Mostrar totales
+                document.getElementById('total-income').textContent = `$${totalIncome.toLocaleString()}`;
+                document.getElementById('total-expenses').textContent = `$${totalExpenses.toLocaleString()}`;
+                document.getElementById('available').textContent = `$${available.toLocaleString()}`;
+                document.getElementById('savings-goal').textContent = `$${(totalIncome * 0.2).toLocaleString()}`;
+                
+                // Mostrar ingresos
+                const incomesList = document.getElementById('incomes-list');
+                incomesList.innerHTML = financialData.incomes.map(income => `
+                    <div class="summary-item" style="margin-bottom: 1rem;">
+                        <div class="summary-value">$${income.amount.toLocaleString()}</div>
+                        <div class="summary-label">${income.source} (${income.frequency})</div>
+                    </div>
+                `).join('');
+                
+                // Mostrar gastos fijos
+                const fixedExpensesList = document.getElementById('fixed-expenses-list');
+                const fixedExpensesLabels = {
+                    housing: 'Vivienda',
+                    utilities: 'Servicios',
+                    transport: 'Transporte',
+                    insurance: 'Seguros',
+                    subscriptions: 'Suscripciones'
+                };
+                fixedExpensesList.innerHTML = Object.entries(financialData.fixedExpenses)
+                    .filter(([key, value]) => value > 0)
+                    .map(([key, value]) => `
+                        <div class="summary-item" style="margin-bottom: 1rem;">
+                            <div class="summary-value">$${value.toLocaleString()}</div>
+                            <div class="summary-label">${fixedExpensesLabels[key]}</div>
+                        </div>
+                    `).join('');
+                
+                // Mostrar gastos variables
+                const variableExpensesList = document.getElementById('variable-expenses-list');
+                const variableExpensesLabels = {
+                    food: 'Alimentación',
+                    entertainment: 'Entretenimiento',
+                    health: 'Salud',
+                    unexpected: 'Imprevistos',
+                    other: 'Otros gastos'
+                };
+                variableExpensesList.innerHTML = Object.entries(financialData.variableExpenses)
+                    .filter(([key, value]) => value > 0)
+                    .map(([key, value]) => `
+                        <div class="summary-item" style="margin-bottom: 1rem;">
+                            <div class="summary-value">$${value.toLocaleString()}</div>
+                            <div class="summary-label">${variableExpensesLabels[key]}</div>
+                        </div>
+                    `).join('');
+
+                // Mostrar historial de gastos adicionales
+                displayExpenseHistory();
+            }
+
+            function displayExpenseHistory() {
+                const historyContainer = document.getElementById('expense-history');
+                if (additionalExpenses.length === 0) {
+                    historyContainer.innerHTML = '<p style="color: #6c757d; text-align: center;">No hay gastos adicionales registrados</p>';
+                    return;
+                }
+
+                historyContainer.innerHTML = additionalExpenses
+                    .sort((a, b) => new Date(b.date) - new Date(a.date))
+                    .map(expense => `
+                        <div class="expense-item">
+                            <div>
+                                <div class="expense-amount">-$${expense.amount.toLocaleString()}</div>
+                                <div class="expense-description">${expense.description}</div>
+                                <div class="expense-date">${new Date(expense.date).toLocaleDateString()}</div>
+                            </div>
+                        </div>
+                    `).join('');
+            }
+
+            function addAdditionalExpense() {
+                const description = document.getElementById('expense-description').value.trim();
+                const amount = parseFloat(document.getElementById('expense-amount').value) || 0;
+
+                if (!description || amount <= 0) {
+                    alert('Por favor completa la descripción y un monto válido');
+                    return;
+                }
+
+                // Calcular totales actuales
+                let totalIncome = 0;
+                financialData.incomes.forEach(income => {
+                    let monthlyAmount = income.amount;
+                    if (income.frequency === 'quincenal') {
+                        monthlyAmount = income.amount * 2;
+                    } else if (income.frequency === 'semanal') {
+                        monthlyAmount = income.amount * 4;
+                    }
+                    totalIncome += monthlyAmount;
+                });
+
+                const totalFixedExpenses = Object.values(financialData.fixedExpenses).reduce((sum, expense) => sum + expense, 0);
+                const totalVariableExpenses = Object.values(financialData.variableExpenses).reduce((sum, expense) => sum + expense, 0);
+                const currentAdditionalExpenses = additionalExpenses.reduce((sum, expense) => sum + expense.amount, 0);
+                
+                // Calcular disponible después de este gasto
+                const newTotalExpenses = totalFixedExpenses + totalVariableExpenses + currentAdditionalExpenses + amount;
+                const newAvailable = totalIncome - newTotalExpenses;
+                const savingsGoal = totalIncome * 0.2;
+
+                // Verificar si el disponible será menor que la meta de ahorro
+                if (newAvailable < savingsGoal) {
+                    const deficit = savingsGoal - newAvailable;
+                    const confirmMessage = `⚠️ ALERTA DE META DE AHORRO ⚠️\n\n` +
+                        `Este gasto hará que no cumplas tu meta de ahorro.\n\n` +
+                        `• Meta de ahorro: $${savingsGoal.toLocaleString()}\n` +
+                        `• Disponible después del gasto: $${newAvailable.toLocaleString()}\n` +
+                        `• Te faltarían: $${deficit.toLocaleString()}\n\n` +
+                        `¿Estás seguro de que quieres confirmar esta transacción?`;
+                    
+                    if (!confirm(confirmMessage)) {
+                        return; // Cancelar la transacción
+                    }
+                }
+
+                const newExpense = {
+                    id: Date.now(),
+                    description: description,
+                    amount: amount,
+                    date: new Date().toISOString()
+                };
+
+                additionalExpenses.push(newExpense);
+                localStorage.setItem('additionalExpenses', JSON.stringify(additionalExpenses));
+
+                // Limpiar campos
+                document.getElementById('expense-description').value = '';
+                document.getElementById('expense-amount').value = '';
+
+                // Recalcular y mostrar
+                calculateAndDisplay();
+
+                alert(`Gasto agregado: ${description} - $${amount.toLocaleString()}`);
+            }
+
+            function clearExpenseHistory() {
+                if (confirm('¿Estás seguro de que quieres limpiar todo el historial de compras?\n\nEsto restaurará tu dinero disponible y borrará todas las compras registradas.')) {
+                    additionalExpenses = [];
+                    localStorage.setItem('additionalExpenses', JSON.stringify(additionalExpenses));
+                    
+                    // Recalcular y mostrar
+                    calculateAndDisplay();
+                    
+                    alert('Historial limpiado correctamente. Tu dinero disponible ha sido restaurado.');
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                loadData();
+                calculateAndDisplay();
+
+                // Event listener para agregar gasto
+                document.getElementById('add-expense-btn').addEventListener('click', addAdditionalExpense);
+                
+                // Event listener para limpiar historial
+                document.getElementById('clear-history-btn').addEventListener('click', clearExpenseHistory);
+            });
+        </script>
+</DashboardLayout>

@@ -1,0 +1,253 @@
+---
+// Página principal de Finanzer - Formulario para ingresar datos financieros
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout>
+    <!-- Encabezado de la página con título y descripción -->
+    <header>
+        <h1>Finanzer</h1>
+        <p class="subtitle">Controla tus finanzas de manera fácil e intuitiva</p>
+        <p>¡Hola! Si eres nuevo en el mundo de las finanzas personales, esta guía te explicará cada parte de Finanzer de manera super sencilla. 
+            No te preocupes, es más fácil de lo que parece. ¡Vamos paso a paso!</p>
+    </header>
+
+    <!-- Sección 1: Información sobre ingresos -->
+    <section class="form-section">
+        <h2 class="section-title">
+            <span class="section-icon">1</span>
+            Información sobre ingresos
+        </h2>
+        <div class="module-body">
+            <p class="module-description">Imagina que tu dinero es como el agua que llega a tu casa. Este módulo es para anotar <strong>de dónde viene el agua</strong> (tu dinero) y <strong>cuánta llega</strong>.</p>
+            <ul class="module-points">
+                <li><strong>Fuentes de ingresos:</strong> ¿De dónde sacas tu dinero? Salario, freelance, inversiones, etc.</li>
+                <li><strong>Monto de cada ingreso:</strong> ¿Cuánto dinero te dan exactamente por cada fuente?</li>
+                <li><strong>Frecuencia:</strong> ¿Cada cuándo te pagan? Mensual, quincenal o semanal.</li>
+            </ul>
+            <div class="analogy">
+                <div class="analogy-title"><span>💡</span> En términos simples</div>
+                <p>Este módulo te ayuda a saber EXACTAMENTE cuánto dinero tienes disponible cada mes. Es el primer paso y el más importante.</p>
+            </div>
+        </div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="income-source">Fuente de ingreso</label>
+                <input type="text" id="income-source" placeholder="Ej: Salario, Freelance, Inversiones">
+            </div>
+            
+            <div class="form-group">
+                <label for="income-amount">Monto</label>
+                <input type="number" id="income-amount" placeholder="0.00">
+            </div>
+            
+            <div class="form-group">
+                <label for="income-frequency">Frecuencia</label>
+                <select id="income-frequency">
+                    <option value="">Selecciona una opción</option>
+                    <option value="mensual">Mensual</option>
+                    <option value="quincenal">Quincenal</option>
+                    <option value="semanal">Semanal</option>
+                </select>
+            </div>
+        </div>
+        
+        <button class="btn add-item-btn">
+            <span class="btn-icon">+</span> Agregar otra fuente de ingreso
+        </button>
+    </section>
+
+    <!-- Sección 2: Información sobre gastos fijos -->
+    <section class="form-section">
+        <h2 class="section-title">
+            <span class="section-icon">2</span>
+            Información sobre gastos fijos
+        </h2>
+        <p class="module-description">Estos son como los <strong>dientes que hay que cepillar todos los días</strong>. Son gastos que casi nunca cambian y que <strong>obligatoriamente</strong> tienes que pagar.</p>
+        <ul class="module-points">
+            <li><strong>Vivienda:</strong> El dinero para el alquiler o hipoteca de tu casa.</li>
+            <li><strong>Servicios:</strong> Luz, agua, gas, internet - todo lo que mantiene tu casa funcionando.</li>
+            <li><strong>Transporte:</strong> Gasolina, pasaje de bus o metro.</li>
+            <li><strong>Seguros:</strong> Seguro del carro, de salud, etc.</li>
+            <li><strong>Suscripciones:</strong> Netflix, Spotify, gym, etc.</li>
+        </ul>
+        <div class="analogy">
+            <div class="analogy-title"><span>💡</span> En términos simples</div>
+            <p>Para saber cuál es el <strong>mínimo de dinero que NECESITAS ganar cada mes</strong> para cubrir tus necesidades básicas.</p>
+        </div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="housing-expense">Vivienda (alquiler/hipoteca)</label>
+                <input type="number" id="housing-expense" placeholder="0.00">
+            </div>
+            
+            <div class="form-group">
+                <label for="utilities-expense">Servicios (luz, agua, gas, internet)</label>
+                <input type="number" id="utilities-expense" placeholder="0.00">
+            </div>
+            
+            <div class="form-group">
+                <label for="transport-expense">Transporte</label>
+                <input type="number" id="transport-expense" placeholder="0.00">
+            </div>
+            
+            <div class="form-group">
+                <label for="insurance-expense">Seguros</label>
+                <input type="number" id="insurance-expense" placeholder="0.00">
+            </div>
+            
+            <div class="form-group">
+                <label for="subscriptions-expense">Suscripciones</label>
+                <input type="number" id="subscriptions-expense" placeholder="0.00">
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 3: Información sobre gastos variables -->
+    <section class="form-section">
+        <h2 class="section-title">
+            <span class="section-icon">3</span>
+            Información sobre gastos variables
+        </h2>
+        <p class="module-description">Estos son como <strong>elegir qué ropa ponerte</strong>. Cambian según lo que quieras o necesites hacer ese mes.</p>
+        <ul class="module-points">
+            <li><strong>Alimentación:</strong> Comida del supermercado, salir a restaurantes.</li>
+            <li><strong>Entretenimiento:</strong> Cine, cafés con amigos, videojuegos.</li>
+            <li><strong>Salud:</strong> Medicina, visitas al doctor, vitaminas.</li>
+            <li><strong>Imprevistos:</strong> ¡Siempre pasan! Celular que se rompe, reparaciones.</li>
+            <li><strong>Otros gastos:</strong> Cualquier cosa que no entre en las otras categorías.</li>
+        </ul>
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="food-expense">Alimentación</label>
+                <input type="number" id="food-expense" placeholder="0.00">
+            </div>
+            
+            <div class="form-group">
+                <label for="entertainment-expense">Entretenimiento</label>
+                <input type="number" id="entertainment-expense" placeholder="0.00">
+            </div>
+            
+            <div class="form-group">
+                <label for="health-expense">Salud</label>
+                <input type="number" id="health-expense" placeholder="0.00">
+            </div>
+            
+            <div class="form-group">
+                <label for="unexpected-expense">Imprevistos</label>
+                <input type="number" id="unexpected-expense" placeholder="0.00">
+            </div>
+            
+            <div class="form-group">
+                <label for="other-expense">Otros gastos</label>
+                <input type="number" id="other-expense" placeholder="0.00">
+            </div>
+        </div>
+    </section>
+
+    <div style="text-align: center; margin-bottom: 3rem;">
+        <button class="btn" id="save-data">
+            <span class="btn-icon">💾</span> Guardar mi información financiera
+        </button>
+    </div>
+
+    <script is:inline>
+        // Estructura de datos financieros
+        let financialData = {
+            incomes: [],
+            fixedExpenses: {},
+            variableExpenses: {}
+        };
+
+        // Función para obtener valor de input de forma segura
+        function getInputValue(id) {
+            const element = document.getElementById(id);
+            return element && element.value ? element.value : '';
+        }
+
+        // Función para agregar ingresos
+        function addIncome() {
+            const source = getInputValue('income-source');
+            const amount = parseFloat(getInputValue('income-amount')) || 0;
+            const frequency = getInputValue('income-frequency');
+            
+            if (source && amount > 0 && frequency) {
+                financialData.incomes.push({
+                    source: source,
+                    amount: amount,
+                    frequency: frequency
+                });
+                
+                // Limpiar campos
+                const sourceEl = document.getElementById('income-source');
+                const amountEl = document.getElementById('income-amount');
+                const frequencyEl = document.getElementById('income-frequency');
+                
+                if (sourceEl && sourceEl.value !== undefined) sourceEl.value = '';
+                if (amountEl && amountEl.value !== undefined) amountEl.value = '';
+                if (frequencyEl && frequencyEl.value !== undefined) frequencyEl.value = '';
+                
+                alert('Ingreso agregado correctamente');
+            } else {
+                alert('Por favor completa todos los campos del ingreso');
+            }
+        }
+
+        // Función para guardar todos los datos
+        function saveAllData() {
+            // Agregar el ingreso actual si hay datos en los campos
+            const currentSource = getInputValue('income-source');
+            const currentAmount = parseFloat(getInputValue('income-amount')) || 0;
+            const currentFrequency = getInputValue('income-frequency');
+            
+            if (currentSource && currentAmount > 0 && currentFrequency) {
+                financialData.incomes.push({
+                    source: currentSource,
+                    amount: currentAmount,
+                    frequency: currentFrequency
+                });
+            }
+
+            // Recopilar gastos fijos
+            financialData.fixedExpenses = {
+                housing: parseFloat(getInputValue('housing-expense')) || 0,
+                utilities: parseFloat(getInputValue('utilities-expense')) || 0,
+                transport: parseFloat(getInputValue('transport-expense')) || 0,
+                insurance: parseFloat(getInputValue('insurance-expense')) || 0,
+                subscriptions: parseFloat(getInputValue('subscriptions-expense')) || 0
+            };
+
+            // Recopilar gastos variables
+            financialData.variableExpenses = {
+                food: parseFloat(getInputValue('food-expense')) || 0,
+                entertainment: parseFloat(getInputValue('entertainment-expense')) || 0,
+                health: parseFloat(getInputValue('health-expense')) || 0,
+                unexpected: parseFloat(getInputValue('unexpected-expense')) || 0,
+                other: parseFloat(getInputValue('other-expense')) || 0
+            };
+
+            // Guardar en localStorage
+            localStorage.setItem('financialData', JSON.stringify(financialData));
+            
+            alert('Datos guardados correctamente');
+            console.log('Datos financieros guardados:', financialData);
+            // Redirigir al dashboard
+            window.location.href = '/dashboard';
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Botón para agregar ingresos (solo el primero)
+            const addIncomeBtns = document.querySelectorAll('.add-item-btn');
+            if (addIncomeBtns[0]) {
+                addIncomeBtns[0].addEventListener('click', addIncome);
+            }
+
+            // Botón para guardar datos
+            const saveBtn = document.getElementById('save-data');
+            if (saveBtn) {
+                saveBtn.addEventListener('click', saveAllData);
+            }
+        });
+    </script>
+</MainLayout>

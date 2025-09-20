@@ -1,0 +1,570 @@
+---
+// Asist.astro - Virtual Assistant Chat Component
+---
+
+<div class="chat-assistant">
+    <!-- Chat Button -->
+    <button class="chat-button" id="chatButton">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM20 16H5.17L4 17.17V4H20V16Z" fill="currentColor"/>
+        <circle cx="7" cy="9" r="1" fill="currentColor"/>
+        <circle cx="12" cy="9" r="1" fill="currentColor"/>
+        <circle cx="17" cy="9" r="1" fill="currentColor"/>
+        </svg>
+        <span class="chat-button-text">Asistente</span>
+    </button>
+
+    <!-- Chat Window -->
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+        <div class="chat-header-info">
+            <div class="assistant-avatar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 1H5C3.89 1 3 1.89 3 3V19C3 20.1 3.9 21 5 21H11V19H5V3H13V9H21Z" fill="currentColor"/>
+            </svg>
+            </div>
+            <div class="assistant-info">
+            <h3>Asistente Virtual Finanzer</h3>
+            <span class="status">En línea</span>
+            </div>
+        </div>
+        <button class="close-button" id="closeButton">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="currentColor"/>
+            </svg>
+        </button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+        <div class="message assistant-message">
+            <div class="message-avatar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 1H5C3.89 1 3 1.89 3 3V19C3 20.1 3.9 21 5 21H11V19H5V3H13V9H21Z" fill="currentColor"/>
+            </svg>
+            </div>
+            <div class="message-content">
+            <p>¡Hola! Soy tu asistente Finanzer virtual. ¿En qué puedo ayudarte hoy?</p>
+            <span class="message-time">Ahora</span>
+            </div>
+        </div>
+        </div>
+
+        <div class="chat-input-container">
+        <div class="chat-input-wrapper">
+            <input 
+            type="text" 
+            class="chat-input" 
+            placeholder="Escribe tu mensaje..."
+            id="chatInput"
+            />
+            <button class="send-button" id="sendButton">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21Z" fill="currentColor"/>
+            </svg>
+            </button>
+        </div>
+        </div>
+    </div>
+    </div>
+
+    <style>
+    .chat-assistant {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 1000;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .chat-button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        padding: 12px 20px;
+        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+        transition: all 0.3s ease;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .chat-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5);
+    }
+
+    .chat-button:active {
+        transform: translateY(0);
+    }
+
+    .chat-button-text {
+        white-space: nowrap;
+    }
+
+    .chat-window {
+        position: absolute;
+        bottom: 70px;
+        left: 0;
+        width: 350px;
+        height: 500px;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid #e1e5e9;
+    }
+
+    .chat-window.open {
+        display: flex;
+        animation: slideUp 0.3s ease-out;
+    }
+
+    @keyframes slideUp {
+        from {
+        opacity: 0;
+        transform: translateY(20px);
+        }
+        to {
+        opacity: 1;
+        transform: translateY(0);
+        }
+    }
+
+    .chat-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .chat-header-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .assistant-avatar {
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .assistant-info h3 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .status {
+        font-size: 12px;
+        opacity: 0.8;
+    }
+
+    .close-button {
+        background: none;
+        border: none;
+        color: white;
+        cursor: pointer;
+        padding: 4px;
+        border-radius: 4px;
+        transition: background-color 0.2s ease;
+    }
+
+    .close-button:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .chat-messages {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+        background: #f8f9fa;
+    }
+
+    .message {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .message-avatar {
+        width: 32px;
+        height: 32px;
+        background: #667eea;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        flex-shrink: 0;
+    }
+
+    .message-content {
+        flex: 1;
+    }
+
+    .message-content p {
+        margin: 0 0 4px 0;
+        background: white;
+        padding: 12px 16px;
+        border-radius: 18px;
+        border-bottom-left-radius: 4px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .message-time {
+        font-size: 11px;
+        color: #6c757d;
+        margin-left: 16px;
+    }
+
+    .user-message {
+        flex-direction: row-reverse;
+    }
+
+    .user-message .message-content p {
+        background: #667eea;
+        color: white;
+        border-bottom-left-radius: 18px;
+        border-bottom-right-radius: 4px;
+    }
+
+    .user-message .message-time {
+        text-align: right;
+        margin-left: 0;
+        margin-right: 16px;
+    }
+
+    .chat-input-container {
+        padding: 16px 20px;
+        background: white;
+        border-top: 1px solid #e1e5e9;
+    }
+
+    .chat-input-wrapper {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .chat-input {
+        flex: 1;
+        border: 1px solid #e1e5e9;
+        border-radius: 24px;
+        padding: 12px 16px;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s ease;
+    }
+
+    .chat-input:focus {
+        border-color: #667eea;
+    }
+
+    .send-button {
+        width: 40px;
+        height: 40px;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease;
+    }
+
+    .send-button:hover {
+        background: #5a6fd8;
+    }
+
+    .send-button:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 480px) {
+        .chat-window {
+        width: calc(100vw - 40px);
+        height: calc(100vh - 140px);
+        left: 50%;
+        transform: translateX(-50%);
+        }
+        
+        .chat-assistant {
+        left: 50%;
+        transform: translateX(-50%);
+        }
+    }
+    </style>
+
+    <script>
+    // Text-to-Speech functionality
+    class TextToSpeech {
+        private synthesis: SpeechSynthesis;
+
+        constructor() {
+            this.synthesis = window.speechSynthesis;
+        }
+
+        public speak(text: string, options?: {
+            lang?: string;
+            volume?: number;
+            rate?: number;
+            pitch?: number;
+        }): void {
+            if (!this.synthesis) {
+                console.error('Tu navegador no soporta la síntesis de voz.');
+                return;
+            }
+
+            this.stop();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+
+            if (options) {
+                if (options.lang) utterance.lang = options.lang;
+                if (options.volume) utterance.volume = options.volume;
+                if (options.rate) utterance.rate = options.rate;
+                if (options.pitch) utterance.pitch = options.pitch;
+            }
+
+            this.synthesis.speak(utterance);
+        }
+
+        public stop(): void {
+            if (this.synthesis) {
+                this.synthesis.cancel();
+            }
+        }
+    }
+
+    // Chat functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const tts = new TextToSpeech();
+        const chatButton = document.getElementById('chatButton');
+        const chatWindow = document.getElementById('chatWindow');
+        const closeButton = document.getElementById('closeButton');
+        const chatInput = document.getElementById('chatInput');
+        const sendButton = document.getElementById('sendButton');
+        const chatMessages = document.getElementById('chatMessages');
+
+        // Toggle chat window
+        chatButton?.addEventListener('click', function() {
+        chatWindow?.classList.add('open');
+        chatInput?.focus();
+        });
+
+        // Close chat window
+        closeButton?.addEventListener('click', function() {
+        chatWindow?.classList.remove('open');
+        });
+
+        // Close chat when clicking outside
+        document.addEventListener('click', function(event) {
+        const target = event.target as HTMLElement;
+        const chatAssistant = target?.closest('.chat-assistant');
+        if (!chatAssistant && chatWindow?.classList.contains('open')) {
+            chatWindow.classList.remove('open');
+        }
+        });
+
+        // Function to add message to chat
+        function addMessage(content: string, isUser: boolean = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user-message' : 'assistant-message'}`;
+            
+            const currentTime = new Date().toLocaleTimeString('es-ES', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        ${isUser ?
+                            '<path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" fill="currentColor"/>' :
+                            '<path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 1H5C3.89 1 3 1.89 3 3V19C3 20.1 3.9 21 5 21H11V19H5V3H13V9H21Z" fill="currentColor"/>'
+                        }
+                    </svg>
+                </div>
+                <div class="message-content">
+                    <p>${content}</p>
+                    <span class="message-time">${currentTime}</span>
+                </div>
+            `;
+            
+            chatMessages?.appendChild(messageDiv);
+            chatMessages?.scrollTo({ top: chatMessages.scrollHeight, behavior: 'smooth' });
+        }
+
+        // Function to get financial data from dashboard
+        function getFinancialData() {
+            try {
+                const totalIncomeElement = document.getElementById('total-income');
+                const totalExpensesElement = document.getElementById('total-expenses');
+                const availableElement = document.getElementById('available');
+                const savingsGoalElement = document.getElementById('savings-goal');
+
+                const totalIncome = totalIncomeElement ? parseFloat(totalIncomeElement.textContent?.replace(/[$,]/g, '') || '0') : 0;
+                const totalExpenses = totalExpensesElement ? parseFloat(totalExpensesElement.textContent?.replace(/[$,]/g, '') || '0') : 0;
+                const available = availableElement ? parseFloat(availableElement.textContent?.replace(/[$,]/g, '') || '0') : 0;
+                const savingsGoal = savingsGoalElement ? parseFloat(savingsGoalElement.textContent?.replace(/[$,]/g, '') || '0') : 0;
+
+                // Get expense history from localStorage
+                let expenseHistory = [];
+                try {
+                    const savedExpenses = localStorage.getItem('additionalExpenses');
+                    if (savedExpenses) {
+                        expenseHistory = JSON.parse(savedExpenses);
+                    }
+                } catch (error) {
+                    console.error('Error reading expense history:', error);
+                }
+
+                return {
+                    totalIncome: totalIncome,
+                    totalExpenses: totalExpenses,
+                    available: available,
+                    savingsGoal: savingsGoal,
+                    expenseHistory: expenseHistory
+                };
+            } catch (error) {
+                console.error('Error getting financial data:', error);
+                return {
+                    totalIncome: 0,
+                    totalExpenses: 0,
+                    available: 0,
+                    savingsGoal: 0,
+                    expenseHistory: []
+                };
+            }
+        }
+
+        // Function to send message to Flask server
+        async function sendMessageToServer(message: string) {
+            try {
+                (sendButton as HTMLButtonElement)!.disabled = true;
+                sendButton!.innerHTML = `
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                `;
+
+                // Get financial data from dashboard
+                const financialData = getFinancialData();
+
+                // Create enhanced message with financial context
+                let expenseHistoryText = '';
+                if (financialData.expenseHistory && financialData.expenseHistory.length > 0) {
+                    expenseHistoryText = '\n\nHistorial de compras recientes:\n' +
+                        financialData.expenseHistory
+                            .sort((a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime())
+                            .slice(0, 10) // Mostrar solo las últimas 10 compras
+                            .map((expense: any) => `- ${expense.description}: $${expense.amount.toLocaleString()} (${new Date(expense.date).toLocaleDateString()})`)
+                            .join('\n');
+                } else {
+                    expenseHistoryText = '\n\nHistorial de compras: No hay compras registradas';
+                }
+
+                const enhancedMessage = `Información financiera del usuario:
+- Ingresos totales: $${financialData.totalIncome.toLocaleString()}
+- Gastos totales: $${financialData.totalExpenses.toLocaleString()}
+- Dinero disponible: $${financialData.available.toLocaleString()}
+- Meta de ahorro: $${financialData.savingsGoal.toLocaleString()}${expenseHistoryText}
+
+Mensaje del usuario: ${message}`;
+
+                const response = await fetch('http://127.0.0.1:5000/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: enhancedMessage
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+
+                // Add assistant response
+                addMessage(data.response, false);
+
+                // Speak the assistant response
+                tts.speak(data.response, {
+                    lang: 'es-ES', // Spanish language
+                    rate: 1.2,     // Faster for quicker response
+                    volume: 1.0,   // Full volume for clarity
+                    pitch: 1.0    // Normal pitch for clear speech
+                });
+
+            } catch (error) {
+                console.error('Error sending message:', error);
+                addMessage('Lo siento, hubo un error al procesar tu mensaje. Asegúrate de que el servidor esté funcionando en http://127.0.0.1:5000', false);
+            } finally {
+                // Reset send button
+                (sendButton as HTMLButtonElement)!.disabled = false;
+                sendButton!.innerHTML = `
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21Z" fill="currentColor"/>
+                    </svg>
+                `;
+            }
+        }
+
+        // Handle input events
+        chatInput?.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                const input = this as HTMLInputElement;
+                const message = input.value.trim();
+                if (message && !(sendButton as HTMLButtonElement)?.disabled) {
+                    // Add user message to chat
+                    addMessage(message, true);
+                    input.value = '';
+                    // Send to server
+                    sendMessageToServer(message);
+                }
+            }
+        });
+
+        sendButton?.addEventListener('click', function(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            const input = chatInput as HTMLInputElement;
+            const message = input?.value.trim();
+            if (message && !(sendButton as HTMLButtonElement)?.disabled) {
+                // Add user message to chat
+                addMessage(message, true);
+                input.value = '';
+                // Send to server
+                sendMessageToServer(message);
+            }
+        });
+    });
+</script>
